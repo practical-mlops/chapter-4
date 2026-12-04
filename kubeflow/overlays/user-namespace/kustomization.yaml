@@ -1,0 +1,11 @@
+# Default Kubeflow user profile (user@example.com -> kubeflow-user-example-com).
+#
+# Replaces upstream common/user-namespace/base @ v1.11.0, whose
+# `replacements` select the Profile by its placeholder name "$(profile-name)"
+# and never fire under kustomize 5.x (the version bundled with Argo CD 3.x),
+# so it renders a Profile literally named "$(profile-name)".
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+- profile.yaml

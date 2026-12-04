@@ -8,9 +8,9 @@
 # the Central Dashboard. KServe/Knative, Katib, Training Operator,
 # Tensorboards, Spark and Model Registry are left out.
 #
-# Two apps (kf-kubeflow-namespace, kf-istio-install) use the overlays in
-# kubeflow/overlays/ from this repo instead of the upstream paths, because
-# Istio CNI does not work on Docker Desktop. Push those overlays before
+# Three apps (kf-kubeflow-namespace, kf-istio-install, kf-user-namespace) use the overlays in
+# kubeflow/overlays/ from this repo instead of the upstream paths (Istio CNI
+# does not work on Docker Desktop; upstream user-namespace breaks on kustomize 5). Push those overlays before
 # applying, since Argo CD reads them from GitHub.
 #
 # Apply with:  kubectl apply -n argocd -f kubeflow/argocd/kubeflow-apps.yaml
@@ -840,9 +840,10 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/kubeflow/manifests.git
-    targetRevision: v1.11.0
-    path: common/user-namespace/base
+    # local replacement: upstream base renders a Profile named "$(profile-name)" under kustomize 5
+    repoURL: https://github.com/MohamedISSA98/chapter-4.git
+    targetRevision: main
+    path: kubeflow/overlays/user-namespace
   destination:
     server: https://kubernetes.default.svc
     namespace: kubeflow

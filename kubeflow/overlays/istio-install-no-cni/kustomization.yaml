@@ -58,6 +58,22 @@ patches:
       value:
         cpu: "2"
         memory: 1Gi
+# No metrics-server on Docker Desktop, so these HPAs can never read CPU and
+# Argo CD reports the app Degraded. One node: nothing to scale anyway.
+- patch: |-
+    apiVersion: autoscaling/v2
+    kind: HorizontalPodAutoscaler
+    metadata:
+      name: istiod
+      namespace: istio-system
+    $patch: delete
+- patch: |-
+    apiVersion: autoscaling/v2
+    kind: HorizontalPodAutoscaler
+    metadata:
+      name: istio-ingressgateway
+      namespace: istio-system
+    $patch: delete
 - target:
     kind: DaemonSet
     name: istio-cni-node
