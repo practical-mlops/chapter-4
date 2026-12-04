@@ -1,0 +1,21 @@
+# Official Kubeflow v1.11.0 kubeflow namespace, relaxed from Pod Security
+# "restricted" to "privileged" so istio-init sidecar init containers
+# (NET_ADMIN/NET_RAW) are admitted. Needed because Istio CNI is disabled
+# on this cluster; see ../istio-install-no-cni.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+- https://github.com/kubeflow/manifests//common/kubeflow-namespace/base?ref=v1.11.0
+
+patches:
+- target:
+    kind: Namespace
+    name: kubeflow
+  patch: |-
+    apiVersion: v1
+    kind: Namespace
+    metadata:
+      name: kubeflow
+      labels:
+        pod-security.kubernetes.io/enforce: privileged
