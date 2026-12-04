@@ -34,6 +34,18 @@ patches:
         ]
       }
     ]
+# istiod requests 2Gi upstream; on a single small Docker Desktop node that
+# leaves no room for a rolling update. A few hundred Mi is plenty here.
+- target:
+    kind: Deployment
+    name: istiod
+    namespace: istio-system
+  patch: |-
+    - op: replace
+      path: /spec/template/spec/containers/0/resources/requests
+      value:
+        cpu: 100m
+        memory: 512Mi
 - target:
     kind: DaemonSet
     name: istio-cni-node
