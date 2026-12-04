@@ -46,6 +46,18 @@ patches:
       value:
         cpu: 100m
         memory: 512Mi
+# Same limits as upstream (2000m / 1024Mi), written in the canonical form the
+# API server stores, so Argo CD 2.6 doesn't report a permanent OutOfSync.
+- target:
+    kind: Deployment
+    name: istio-ingressgateway
+    namespace: istio-system
+  patch: |-
+    - op: replace
+      path: /spec/template/spec/containers/0/resources/limits
+      value:
+        cpu: "2"
+        memory: 1Gi
 - target:
     kind: DaemonSet
     name: istio-cni-node
