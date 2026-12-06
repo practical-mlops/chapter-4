@@ -9,19 +9,19 @@ import os
 demo_features_parquet_file_source = FileSource(
     file_format=ParquetFormat(),
     path="s3://feature-data-sets/demographic_features.parquet",
-    s3_endpoint_override="http://localhost:9000",
+    s3_endpoint_override="http://127.0.0.1:9100",
 )
 
 relationship_features_parquet_file_source = FileSource(
     file_format=ParquetFormat(),
     path="s3://feature-data-sets/relationship_features.parquet",
-    s3_endpoint_override="http://localhost:9000",
+    s3_endpoint_override="http://127.0.0.1:9100",
 )
 
 occupational_features_parquet_file_source = FileSource(
     file_format=ParquetFormat(),
     path="s3://feature-data-sets/occupational_features.parquet",
-    s3_endpoint_override="http://localhost:9000",
+    s3_endpoint_override="http://127.0.0.1:9100",
 )
 
 
