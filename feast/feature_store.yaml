@@ -5,4 +5,4 @@ offline_store:
   type: file
 online_store:
   type: redis
-  connection_string: "localhost:6379,password=jGFUi48jvD"
+  connection_string: "localhost:6379,password=${REDIS_PASSWORD}"

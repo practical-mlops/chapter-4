@@ -24,7 +24,7 @@ Port forward to mlflow service before running the notebook data_exploration_and_
 
 ## Feast
 Install MinIO and Redis as specified in the Appendix  
-Please replace the redis password in feature_store.yaml with your redis password  
+feature_store.yaml reads the redis password from the REDIS_PASSWORD environment variable  
 Also move the datasets in feast/feature_data to minio bucket feature-data-sets  
 
 Before running the feast apply command please set the following environment variables
@@ -33,6 +33,7 @@ export AWS_SECRET_ACCESS_KEY=minio123
 export AWS_ACCESS_KEY_ID=minio
 export FEAST_S3_ENDPOINT_URL=http://127.0.0.1:9100
 export AWS_ENDPOINT_URL=http://127.0.0.1:9100
+export REDIS_PASSWORD=$(kubectl get secret --namespace redis redis-deployment -o jsonpath="{.data.redis-password}" | base64 -d)
 ```
 Also ensure you are port forwarding to MinIO and Redis. MinIO (served by SeaweedFS in Kubeflow) is forwarded to local port 9100, because VS Code's Jupyter kernels occupy ports 9000-9004:
 ```
